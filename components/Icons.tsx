@@ -76,7 +76,12 @@ export const Doc = ({ className }: P) => (
 
 /** A filled square rather than the usual outlined rosette. */
 export const Award = ({ className }: P) => (
-  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className={className}>
+  <svg
+    viewBox="0 0 16 16"
+    fill="currentColor"
+    aria-hidden
+    className={className}
+  >
     <path d="M8 1.2 9.9 5l4.1.6-3 2.9.7 4.1L8 10.7 4.3 12.6l.7-4.1-3-2.9L6.1 5z" />
   </svg>
 );

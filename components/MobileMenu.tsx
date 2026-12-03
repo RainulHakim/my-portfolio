@@ -20,16 +20,12 @@ export function MobileMenu() {
         onClick={() => setOpen(true)}
         aria-label="Open menu"
         aria-expanded={open}
-        className="rounded-[6px] border border-line p-2.5 text-ink transition-colors hover:border-ink md:hidden"
+        className="border-line text-ink hover:border-ink rounded-[6px] border p-2.5 transition-colors md:hidden"
       >
         <Menu className="h-[18px] w-[18px]" />
       </button>
 
-      <dialog
-        ref={ref}
-        className="sheet sheet-full"
-        aria-label="Menu"
-      >
+      <dialog ref={ref} className="sheet sheet-full" aria-label="Menu">
         <div className="flex min-h-full flex-col px-[var(--gutter)] pb-8">
           <div className="flex h-16 items-center justify-between">
             <span className="text-[0.9375rem] font-semibold tracking-tight">
@@ -39,14 +35,14 @@ export function MobileMenu() {
               type="button"
               onClick={close}
               aria-label="Close menu"
-              className="rounded-[6px] border border-line p-2.5 transition-colors hover:border-ink"
+              className="border-line hover:border-ink rounded-[6px] border p-2.5 transition-colors"
             >
               <Close className="h-[18px] w-[18px]" />
             </button>
           </div>
 
           <nav aria-label="Sections" className="mt-6">
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="divide-line border-line divide-y border-y">
               {sections.map((s, i) => (
                 <li key={s.id}>
                   <a
@@ -57,7 +53,7 @@ export function MobileMenu() {
                     <span className="text-sm text-[var(--brand)] [font-variant-numeric:tabular-nums]">
                       0{i + 1}
                     </span>
-                    <span className="display text-[2.1rem] font-semibold leading-none tracking-[-0.03em]">
+                    <span className="display text-[2.1rem] leading-none font-semibold tracking-[-0.03em]">
                       {s.label}
                     </span>
                   </a>
@@ -76,7 +72,10 @@ export function MobileMenu() {
               Résumé (PDF)
               <ArrowOut className="h-4 w-4" />
             </a>
-            <a href={`mailto:${siteConfig.email}`} className="btn btn-ghost justify-between">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="btn btn-ghost justify-between"
+            >
               {siteConfig.email}
             </a>
             <div className="grid grid-cols-2 gap-3">

@@ -114,7 +114,14 @@ export const projects: Project[] = [
     headline: "88.82% accuracy · 88.60% weighted F1",
     summary:
       "Self-supervised pretraining on nuclear-physics detector data at the Facility for Rare Isotope Beams, working toward a foundation model for TPC analysis that transfers across downstream physics tasks.",
-    tech: ["PyTorch", "PyTorch Geometric", "DGCNN", "SimCLR", "Point clouds", "HPC"],
+    tech: [
+      "PyTorch",
+      "PyTorch Geometric",
+      "DGCNN",
+      "SimCLR",
+      "Point clouds",
+      "HPC",
+    ],
     bullets: [
       "Pretrained a DGCNN encoder with SimCLR-style contrastive learning on 60,795 unlabeled AT-TPC events, then fine-tuned via linear probing on a 2,458-event labeled subset",
       "Designed a physically-motivated rotation scheme that outperformed generic augmentation baselines, validated through systematic ablation studies",
@@ -176,7 +183,15 @@ export const projects: Project[] = [
     headline: "Data engineering · 3NF PostgreSQL schema, automated AWS ETL",
     summary:
       "Every Davidson event in one place. Listings from WildcatSync, Handshake, the Hurt Hub, department email and student submissions are unified into a single database and surfaced on a searchable map.",
-    tech: ["Python", "PostgreSQL", "AWS Lambda", "Amazon RDS", "EventBridge", "Mapbox", "React"],
+    tech: [
+      "Python",
+      "PostgreSQL",
+      "AWS Lambda",
+      "Amazon RDS",
+      "EventBridge",
+      "Mapbox",
+      "React",
+    ],
     bullets: [
       "Designed a normalized (3NF) PostgreSQL schema unifying events from WildcatSync, Handshake and other campus sources",
       "Automated an ETL pipeline with EventBridge-scheduled AWS Lambda jobs to extract, clean and load event data into RDS",
@@ -280,7 +295,8 @@ export const experience: Experience[] = [
   },
   {
     role: "Tech Consultant",
-    company: "DataCATS (Consulting, Analytics, Tutoring Services), Davidson College",
+    company:
+      "DataCATS (Consulting, Analytics, Tutoring Services), Davidson College",
     dates: "Aug 2026 – Present",
     location: "Davidson, NC",
     bullets: [
@@ -386,7 +402,16 @@ export type SkillGroup = { label: string; skills: string[] };
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
-    skills: ["TypeScript", "JavaScript", "Python", "Java", "SQL", "C", "R", "HTML/CSS"],
+    skills: [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "Java",
+      "SQL",
+      "C",
+      "R",
+      "HTML/CSS",
+    ],
   },
   {
     label: "Web & Backend",
@@ -425,6 +450,16 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: "Tools",
-    skills: ["Git", "GitHub", "Linux", "VS Code", "Jupyter", "HPC Clusters", "Mapbox", "Claude Code", "Codex"],
+    skills: [
+      "Git",
+      "GitHub",
+      "Linux",
+      "VS Code",
+      "Jupyter",
+      "HPC Clusters",
+      "Mapbox",
+      "Claude Code",
+      "Codex",
+    ],
   },
 ];

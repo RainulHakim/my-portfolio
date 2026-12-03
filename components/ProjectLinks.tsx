@@ -26,20 +26,36 @@ export function ProjectLinks({
   return (
     <>
       {items.map((l) => (
-        <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className={cls}>
+        <a
+          key={l.url}
+          href={l.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cls}
+        >
           {l.label}
           <ArrowOut className="h-3.5 w-3.5" />
         </a>
       ))}
       {live ? (
-        <a href={live} target="_blank" rel="noopener noreferrer" className={cls}>
+        <a
+          href={live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cls}
+        >
           {project.liveLabel ??
             (live.includes("github.com") ? "Repository" : "Visit")}
           <ArrowOut className="h-3.5 w-3.5" />
         </a>
       ) : null}
       {repo ? (
-        <a href={repo} target="_blank" rel="noopener noreferrer" className={cls}>
+        <a
+          href={repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cls}
+        >
           Source
           <ArrowOut className="h-3.5 w-3.5" />
         </a>

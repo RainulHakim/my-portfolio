@@ -27,7 +27,7 @@ export function Nav() {
         ([entry]) => {
           if (entry.isIntersecting) setActive(s.id);
         },
-        { rootMargin: "-40% 0px -55% 0px" }
+        { rootMargin: "-40% 0px -55% 0px" },
       );
       io.observe(el);
       return io;
@@ -43,7 +43,7 @@ export function Nav() {
     >
       <a
         href="#work"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-[var(--ink)] focus:px-3 focus:py-2 focus:text-sm focus:text-[var(--bg)]"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[var(--ink)] focus:px-3 focus:py-2 focus:text-sm focus:text-[var(--bg)]"
       >
         Skip to work
       </a>
@@ -54,7 +54,7 @@ export function Nav() {
       >
         <a
           href="#top"
-          className="text-[0.9375rem] font-semibold tracking-tight text-ink"
+          className="text-ink text-[0.9375rem] font-semibold tracking-tight"
         >
           {siteConfig.name}
         </a>
@@ -91,7 +91,7 @@ export function Nav() {
             href={siteConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[6px] border border-line px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-ink"
+            className="border-line text-ink hover:border-ink rounded-[6px] border px-3.5 py-2 text-sm font-medium transition-colors"
           >
             Résumé
           </a>

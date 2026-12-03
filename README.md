@@ -40,12 +40,12 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-| Command         | Purpose                         |
-| --------------- | ------------------------------- |
-| `npm run dev`   | Development server              |
-| `npm run build` | Production build (static)       |
-| `npm run start` | Serve the production build      |
-| `npm run lint`  | ESLint                          |
+| Command         | Purpose                    |
+| --------------- | -------------------------- |
+| `npm run dev`   | Development server         |
+| `npm run build` | Production build (static)  |
+| `npm run start` | Serve the production build |
+| `npm run lint`  | ESLint                     |
 
 ### Editing content
 
@@ -54,8 +54,8 @@ Everything shown on the site comes from `data/portfolio.ts`:
 ```ts
 export const projects: Project[] = [
   {
-    slug: "catfound",            // used in shareable links: #project-catfound
-    category: "product",         // "product" | "ml" | "data-web"
+    slug: "catfound", // used in shareable links: #project-catfound
+    category: "product", // "product" | "ml" | "data-web"
     name: "CatFound",
     headline: "Post a found item in 15 seconds, no account",
     tech: ["Next.js", "TypeScript", "PostgreSQL"],

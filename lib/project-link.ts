@@ -25,7 +25,7 @@ function setHash(hash: string) {
   window.history.replaceState(
     null,
     "",
-    hash || window.location.pathname + window.location.search
+    hash || window.location.pathname + window.location.search,
   );
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }

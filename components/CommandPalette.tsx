@@ -26,10 +26,30 @@ export function CommandPalette() {
 
   const items = useMemo<Item[]>(
     () => [
-      { label: "Work", hint: "Projects and research", icon: Search, run: () => go("#work") },
-      { label: "Experience", hint: "Roles and dates", icon: Search, run: () => go("#experience") },
-      { label: "About", hint: "Bio, education, skills", icon: Search, run: () => go("#about") },
-      { label: "Contact", hint: "Get in touch", icon: Search, run: () => go("#contact") },
+      {
+        label: "Work",
+        hint: "Projects and research",
+        icon: Search,
+        run: () => go("#work"),
+      },
+      {
+        label: "Experience",
+        hint: "Roles and dates",
+        icon: Search,
+        run: () => go("#experience"),
+      },
+      {
+        label: "About",
+        hint: "Bio, education, skills",
+        icon: Search,
+        run: () => go("#about"),
+      },
+      {
+        label: "Contact",
+        hint: "Get in touch",
+        icon: Search,
+        run: () => go("#contact"),
+      },
       ...projects.map((p) => ({
         label: p.name,
         hint: `Project · ${p.kind}`,
@@ -86,7 +106,7 @@ export function CommandPalette() {
         },
       },
     ],
-    [go]
+    [go],
   );
 
   const results = useMemo(() => {
@@ -94,7 +114,7 @@ export function CommandPalette() {
     if (!q) return items;
     return items.filter(
       (i) =>
-        i.label.toLowerCase().includes(q) || i.hint.toLowerCase().includes(q)
+        i.label.toLowerCase().includes(q) || i.hint.toLowerCase().includes(q),
     );
   }, [items, query]);
 
@@ -128,11 +148,11 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={show}
-        className="hidden items-center gap-2 rounded-[6px] border border-line px-3 py-2 text-sm text-muted-ink transition-colors hover:border-ink hover:text-ink sm:inline-flex"
+        className="border-line text-muted-ink hover:border-ink hover:text-ink hidden items-center gap-2 rounded-[6px] border px-3 py-2 text-sm transition-colors sm:inline-flex"
       >
         <Search className="h-3.5 w-3.5" />
         <span>Jump to…</span>
-        <kbd className="ml-1 inline-flex items-center gap-0.5 rounded border border-line px-1.5 py-0.5 text-[10px]">
+        <kbd className="border-line ml-1 inline-flex items-center gap-0.5 rounded border px-1.5 py-0.5 text-[10px]">
           ⌘K
         </kbd>
       </button>
@@ -149,10 +169,10 @@ export function CommandPalette() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg overflow-hidden rounded-[8px] border border-line bg-[var(--surface)] [animation:sheet-in_0.22s_var(--ease-out)]"
+        className="border-line w-full max-w-lg [animation:sheet-in_0.22s_var(--ease-out)] overflow-hidden rounded-[8px] border bg-[var(--surface)]"
       >
-        <div className="flex items-center gap-3 border-b border-line px-4">
-          <Search className="h-4 w-4 shrink-0 text-muted-ink" />
+        <div className="border-line flex items-center gap-3 border-b px-4">
+          <Search className="text-muted-ink h-4 w-4 shrink-0" />
           <input
             ref={(el) => {
               inputRef.current = el;
@@ -176,12 +196,12 @@ export function CommandPalette() {
               }
             }}
             placeholder="Jump to a section, project, résumé…"
-            className="w-full bg-transparent py-4 text-[0.95rem] text-ink outline-none placeholder:text-muted-ink"
+            className="text-ink placeholder:text-muted-ink w-full bg-transparent py-4 text-[0.95rem] outline-none"
           />
         </div>
         <ul className="max-h-[22rem] overflow-y-auto p-2">
           {results.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm text-muted-ink">
+            <li className="text-muted-ink px-3 py-6 text-center text-sm">
               Nothing matches that.
             </li>
           ) : (
@@ -197,11 +217,11 @@ export function CommandPalette() {
                       i === active ? "bg-[var(--bg-2)]" : ""
                     }`}
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-muted-ink" />
-                    <span className="text-sm font-medium text-ink">
+                    <Icon className="text-muted-ink h-4 w-4 shrink-0" />
+                    <span className="text-ink text-sm font-medium">
                       {item.label}
                     </span>
-                    <span className="ml-auto truncate text-xs text-muted-ink">
+                    <span className="text-muted-ink ml-auto truncate text-xs">
                       {item.hint}
                     </span>
                   </button>

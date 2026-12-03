@@ -31,9 +31,14 @@ export function ProjectCard({
       style={{ "--i": Math.min(order, 6) } as CSSProperties}
     >
       <div className="px-7 pt-8 sm:px-9 sm:pt-9">
-        <h3 className="text-[clamp(1.7rem,2.6vw,2.2rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
+        <h3 className="text-[clamp(1.7rem,2.6vw,2.2rem)] leading-[1.06] font-semibold tracking-[-0.03em]">
           {href ? (
-            <a href={href} target="_blank" rel="noopener noreferrer" className="pcard-hit">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pcard-hit"
+            >
               {title}
             </a>
           ) : (
@@ -46,13 +51,13 @@ export function ProjectCard({
             </button>
           )}
         </h3>
-        <p className="mt-1.5 text-[1.05rem] font-medium leading-snug opacity-80">
+        <p className="mt-1.5 text-[1.05rem] leading-snug font-medium opacity-80">
           {project.name}
         </p>
         <p className="mt-2.5 text-[0.95rem] font-semibold [font-variant-numeric:tabular-nums]">
           {project.headline}
         </p>
-        <p className="mt-3 text-[0.9875rem] font-medium leading-[1.5] opacity-85">
+        <p className="mt-3 text-[0.9875rem] leading-[1.5] font-medium opacity-85">
           {project.summary}
         </p>
         <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -73,12 +78,15 @@ export function ProjectCard({
             <Plus className="h-3 w-3" />
             Details
           </button>
-          <ProjectLinks project={project} className="opacity-80 hover:opacity-100" />
+          <ProjectLinks
+            project={project}
+            className="opacity-80 hover:opacity-100"
+          />
         </div>
       </div>
 
       {project.image ? (
-        <div className="mt-auto px-7 pb-7 pt-8 sm:px-9 sm:pb-9">
+        <div className="mt-auto px-7 pt-8 pb-7 sm:px-9 sm:pb-9">
           {/* Natural ratio, so nothing is cropped; the frame clips the hover zoom. */}
           <div className="overflow-hidden rounded-[3px]">
             <Image

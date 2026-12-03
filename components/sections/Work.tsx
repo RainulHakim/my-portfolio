@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowOut, ArrowRight, Grid, Slides } from "@/components/Icons";
+import {
+  ArrowLeft,
+  ArrowOut,
+  ArrowRight,
+  Grid,
+  Slides,
+} from "@/components/Icons";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectDialog } from "@/components/ProjectDialog";
 import {
@@ -72,10 +78,10 @@ export function Work() {
             <p className="eyebrow text-[0.95rem] tracking-[0.1em]">
               01 · Selected work
             </p>
-            <h2 className="mt-2.5 text-[clamp(2rem,4.5vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink">
+            <h2 className="text-ink mt-2.5 text-[clamp(2rem,4.5vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.04em]">
               The latest.
             </h2>
-            <p className="mt-3 max-w-[46ch] text-[1.15rem] leading-relaxed text-muted-ink">
+            <p className="text-muted-ink mt-3 max-w-[46ch] text-[1.15rem] leading-relaxed">
               Research, products, and a few things built for fun. Click a card
               to visit it, or open its details for the full story.
             </p>
@@ -84,7 +90,7 @@ export function Work() {
             href={siteConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="nudge link-sweep inline-flex items-center gap-1 pb-0.5 text-[0.95rem] font-medium text-ink"
+            className="nudge link-sweep text-ink inline-flex items-center gap-1 pb-0.5 text-[0.95rem] font-medium"
           >
             Full résumé (PDF)
             <ArrowOut className="h-4 w-4" />
@@ -92,7 +98,7 @@ export function Work() {
         </div>
 
         {/* Controls */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+        <div className="border-line mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
           <div className="seg" role="group" aria-label="Filter projects">
             <button
               type="button"
@@ -120,7 +126,7 @@ export function Work() {
             {view === "slide" ? (
               <div className="flex items-center gap-3">
                 <p
-                  className="text-sm text-muted-ink [font-variant-numeric:tabular-nums]"
+                  className="text-muted-ink text-sm [font-variant-numeric:tabular-nums]"
                   aria-live="polite"
                 >
                   <span className="text-ink">{two(position)}</span> /{" "}
@@ -132,7 +138,7 @@ export function Work() {
                     onClick={() => nudge(-1)}
                     disabled={index === 0}
                     aria-label="Previous project"
-                    className="rounded-[4px] border border-line p-2.5 text-ink transition-colors hover:border-ink disabled:opacity-30"
+                    className="border-line text-ink hover:border-ink rounded-[4px] border p-2.5 transition-colors disabled:opacity-30"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -141,7 +147,7 @@ export function Work() {
                     onClick={() => nudge(1)}
                     disabled={atEnd}
                     aria-label="Next project"
-                    className="rounded-[4px] border border-line p-2.5 text-ink transition-colors hover:border-ink disabled:opacity-30"
+                    className="border-line text-ink hover:border-ink rounded-[4px] border p-2.5 transition-colors disabled:opacity-30"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
@@ -172,7 +178,7 @@ export function Work() {
 
         {/* Where you are in the rail */}
         {view === "slide" ? (
-          <div className="mt-4 h-px w-full bg-line" aria-hidden="true">
+          <div className="bg-line mt-4 h-px w-full" aria-hidden="true">
             <div
               className="h-px bg-[var(--brand)] transition-[width] duration-300"
               style={{ width: `${(position / visible.length) * 100}%` }}
@@ -186,7 +192,11 @@ export function Work() {
         className={`mt-6 ${view === "slide" ? "rail" : "card-grid"}`}
       >
         {visible.map((p, i) => (
-          <ProjectCard key={`${filter}-${view}-${p.slug}`} project={p} order={i} />
+          <ProjectCard
+            key={`${filter}-${view}-${p.slug}`}
+            project={p}
+            order={i}
+          />
         ))}
       </div>
 

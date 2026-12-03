@@ -66,7 +66,7 @@
   }
 }
 :root[data-theme="dark"] {
-    --bg: #0d0d0d;
+  --bg: #0d0d0d;
   --bg-2: #1a1a1a;
   --surface: #151515;
   --ink: #f5f5f0;
@@ -100,25 +100,43 @@
 }
 
 @layer base {
-  * { @apply border-border outline-ring/50; }
-  html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
-  h1, h2, h3, .display {
+  h1,
+  h2,
+  h3,
+  .display {
     font-family: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
   }
-  ::selection { background-color: var(--brand-fill); color: #121212; }
+  ::selection {
+    background-color: var(--brand-fill);
+    color: #121212;
+  }
   :focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 3px;
     border-radius: 6px;
   }
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
   ::-webkit-scrollbar-thumb {
     background: color-mix(in srgb, var(--muted-ink) 40%, transparent);
     border: 3px solid var(--bg);
@@ -147,12 +165,22 @@
     background: var(--c-bg);
     color: var(--c-ink);
     border: 1px solid transparent;
-    transition: border-color 0.25s ease, transform 0.35s var(--ease-out);
+    transition:
+      border-color 0.25s ease,
+      transform 0.35s var(--ease-out);
   }
-  .pcard:hover { border-color: color-mix(in srgb, var(--c-ink) 40%, transparent); }
-  .pcard-img { transition: transform 0.6s var(--ease-out); }
-  .pcard:hover .pcard-img { transform: scale(1.025); }
-  .pcard-eyebrow { color: var(--c-eyebrow); }
+  .pcard:hover {
+    border-color: color-mix(in srgb, var(--c-ink) 40%, transparent);
+  }
+  .pcard-img {
+    transition: transform 0.6s var(--ease-out);
+  }
+  .pcard:hover .pcard-img {
+    transform: scale(1.025);
+  }
+  .pcard-eyebrow {
+    color: var(--c-eyebrow);
+  }
   /* Covers the whole card. It resolves against .pcard, so the copy block
      must not create its own positioning context, and the real links sit
      above it at z-10 so they still win their own clicks. */
@@ -163,19 +191,56 @@
     z-index: 1;
     border-radius: var(--radius);
   }
-  .pcard:has(.pcard-hit) { cursor: pointer; }
+  .pcard:has(.pcard-hit) {
+    cursor: pointer;
+  }
 
   /* Paints an element in its tone; cards do this through .pcard. */
-  .tone-surface { background: var(--c-bg); color: var(--c-ink); }
+  .tone-surface {
+    background: var(--c-bg);
+    color: var(--c-ink);
+  }
 
-  .tone-ink    { --c-bg: #121212; --c-ink: #f5f5f0; --c-eyebrow: #bcd94a; }
-  .tone-lime   { --c-bg: #bcd94a; --c-ink: #141a06; --c-eyebrow: #33490b; }
-  .tone-slate  { --c-bg: #2a3138; --c-ink: #eef0f2; --c-eyebrow: #a8d65c; }
-  .tone-clay   { --c-bg: #8c3b1e; --c-ink: #fdefe8; --c-eyebrow: #f3c08f; }
-  .tone-olive  { --c-bg: #343d1a; --c-ink: #f0f4e2; --c-eyebrow: #bcd94a; }
-  .tone-bone   { --c-bg: #e6e4d8; --c-ink: #1a1a14; --c-eyebrow: #5a6b22; }
-  .tone-navy   { --c-bg: #1f2d4d; --c-ink: #eef2fa; --c-eyebrow: #9fb6e0; }
-  .tone-teal   { --c-bg: #10474a; --c-ink: #e6f3f2; --c-eyebrow: #f0b429; }
+  .tone-ink {
+    --c-bg: #121212;
+    --c-ink: #f5f5f0;
+    --c-eyebrow: #bcd94a;
+  }
+  .tone-lime {
+    --c-bg: #bcd94a;
+    --c-ink: #141a06;
+    --c-eyebrow: #33490b;
+  }
+  .tone-slate {
+    --c-bg: #2a3138;
+    --c-ink: #eef0f2;
+    --c-eyebrow: #a8d65c;
+  }
+  .tone-clay {
+    --c-bg: #8c3b1e;
+    --c-ink: #fdefe8;
+    --c-eyebrow: #f3c08f;
+  }
+  .tone-olive {
+    --c-bg: #343d1a;
+    --c-ink: #f0f4e2;
+    --c-eyebrow: #bcd94a;
+  }
+  .tone-bone {
+    --c-bg: #e6e4d8;
+    --c-ink: #1a1a14;
+    --c-eyebrow: #5a6b22;
+  }
+  .tone-navy {
+    --c-bg: #1f2d4d;
+    --c-ink: #eef2fa;
+    --c-eyebrow: #9fb6e0;
+  }
+  .tone-teal {
+    --c-bg: #10474a;
+    --c-ink: #e6f3f2;
+    --c-eyebrow: #f0b429;
+  }
 
   .chip {
     display: inline-flex;
@@ -196,17 +261,39 @@
     padding: 0.85rem 1.4rem;
     font-weight: 500;
     font-size: 1rem;
-    transition: transform 0.2s ease, background-color 0.2s ease,
-      border-color 0.2s ease, opacity 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      opacity 0.2s ease;
   }
-  .btn:hover { opacity: 0.86; }
-  .btn:active { transform: scale(0.98); }
-  .btn svg, .nudge svg { transition: transform 0.25s var(--ease-out); }
-  .btn:hover svg.nudge-down { transform: translateY(2px); }
-  .nudge:hover svg { transform: translate(2px, -2px); }
-  .btn-solid { background: var(--ink); color: var(--bg); }
-  .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
-  .btn-ghost:hover { border-color: var(--ink); }
+  .btn:hover {
+    opacity: 0.86;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn svg,
+  .nudge svg {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .btn:hover svg.nudge-down {
+    transform: translateY(2px);
+  }
+  .nudge:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .btn-solid {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+  }
 
   /* Horizontal snap rail for the project slider. */
   .rail {
@@ -221,10 +308,16 @@
     padding-block: 0.5rem 1.5rem;
     scrollbar-width: none;
   }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail > * { scroll-snap-align: start; }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+  }
   @media (min-width: 1024px) {
-    .rail { grid-auto-columns: 34rem; }
+    .rail {
+      grid-auto-columns: 34rem;
+    }
   }
 
   /* Same cards, laid out as a wrapping grid instead of a slider. */
@@ -235,8 +328,16 @@
     padding-block: 0.5rem 1.5rem;
     grid-template-columns: 1fr;
   }
-  @media (min-width: 900px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1600px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) {
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1600px) {
+    .card-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
 
   /* Segmented control: filters and the view switch share it. */
   .seg {
@@ -257,15 +358,22 @@
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--muted-ink);
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
   }
-  .seg > button:hover { color: var(--ink); }
+  .seg > button:hover {
+    color: var(--ink);
+  }
   .seg > button[aria-pressed="true"],
   .seg > button[aria-selected="true"] {
     background: var(--brand-fill);
     color: #141a06;
   }
-  .seg .count { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .seg .count {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
 
   /* Small filled marker for anything current. */
   .pill-now {
@@ -288,9 +396,13 @@
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.3s var(--ease-out), color 0.2s ease;
+    transition:
+      background-size 0.3s var(--ease-out),
+      color 0.2s ease;
   }
-  .link-sweep:hover { background-size: 100% 1px; }
+  .link-sweep:hover {
+    background-size: 100% 1px;
+  }
 
   /* Native dialog used for project details and the mobile menu. */
   dialog.sheet {
@@ -303,7 +415,9 @@
     max-width: none;
     max-height: none;
   }
-  dialog.sheet::backdrop { background: rgba(0, 0, 0, 0.55); }
+  dialog.sheet::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+  }
   /* Edge-to-edge variant, for the mobile menu. */
   dialog.sheet.sheet-full {
     width: 100vw;
@@ -312,33 +426,72 @@
     border-radius: 0;
     overflow-y: auto;
   }
-  dialog.sheet[open] { animation: sheet-in 0.28s var(--ease-out); }
-  dialog.sheet[open]::backdrop { animation: fade-in 0.28s ease; }
+  dialog.sheet[open] {
+    animation: sheet-in 0.28s var(--ease-out);
+  }
+  dialog.sheet[open]::backdrop {
+    animation: fade-in 0.28s ease;
+  }
 
   /* Expandable experience rows. */
-  details.xp > summary { list-style: none; cursor: pointer; }
-  details.xp > summary::-webkit-details-marker { display: none; }
+  details.xp > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details.xp > summary::-webkit-details-marker {
+    display: none;
+  }
   /* Only the plus turns into a cross; its frame stays square. */
-  details.xp .xp-toggle svg { transition: transform 0.25s var(--ease-out); }
-  details.xp[open] .xp-toggle svg { transform: rotate(45deg); }
-  details.xp[open] .xp-body { animation: rise 0.35s var(--ease-out); }
+  details.xp .xp-toggle svg {
+    transition: transform 0.25s var(--ease-out);
+  }
+  details.xp[open] .xp-toggle svg {
+    transform: rotate(45deg);
+  }
+  details.xp[open] .xp-body {
+    animation: rise 0.35s var(--ease-out);
+  }
 }
 
 /* ── Motion ─────────────────────────────────────────────────────────────── */
-:root { --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); }
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @keyframes sheet-in {
-  from { opacity: 0; transform: translateY(12px) scale(0.985); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Entrance on load. Pure CSS, so nothing waits on JavaScript to appear. */
-.enter { animation: rise 0.7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms); }
+.enter {
+  animation: rise 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
 
 /* Reveal on scroll, only where the browser can drive it natively. Elsewhere
    the content is simply visible. */
@@ -353,8 +506,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
@@ -363,17 +520,33 @@
 }
 
 /* ── Theme toggle icons: swapped by CSS so there is no hydration flash ──── */
-.theme-icon-sun { display: none; }
-.theme-icon-moon { display: block; }
-:root[data-theme="dark"] .theme-icon-sun { display: block; }
-:root[data-theme="dark"] .theme-icon-moon { display: none; }
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: block;
+}
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-icon-sun { display: block; }
-  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
 }
 
 /* The near-black card needs lifting off a near-black page. */
-:root[data-theme="dark"] .tone-ink { --c-bg: #1f1f1f; }
+:root[data-theme="dark"] .tone-ink {
+  --c-bg: #1f1f1f;
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tone-ink { --c-bg: #1f1f1f; }
+  :root:not([data-theme="light"]) .tone-ink {
+    --c-bg: #1f1f1f;
+  }
 }

@@ -21,22 +21,34 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 px-[var(--gutter)] py-20 sm:py-24">
-      <div className="reveal grid items-stretch overflow-hidden rounded-[8px] border border-line sm:grid-cols-[1fr_auto]">
+    <section
+      id="contact"
+      className="scroll-mt-20 px-[var(--gutter)] py-20 sm:py-24"
+    >
+      <div className="reveal border-line grid items-stretch overflow-hidden rounded-[8px] border sm:grid-cols-[1fr_auto]">
         <div className="p-8 sm:p-12">
-          <p className="eyebrow text-[0.95rem] tracking-[0.1em]">04 · Contact</p>
-          <h2 className="mt-2.5 text-[clamp(2.4rem,6vw,4.2rem)] font-semibold leading-[1] tracking-[-0.045em] text-ink">
+          <p className="eyebrow text-[0.95rem] tracking-[0.1em]">
+            04 · Contact
+          </p>
+          <h2 className="text-ink mt-2.5 text-[clamp(2.4rem,6vw,4.2rem)] leading-[1] font-semibold tracking-[-0.045em]">
             Let&apos;s talk.
           </h2>
-          <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.65] text-muted-ink">
+          <p className="text-muted-ink mt-5 max-w-xl text-[1.0625rem] leading-[1.65]">
             {siteConfig.contactBlurb}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${siteConfig.email}`} className="btn btn-solid text-[0.95rem]">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="btn btn-solid text-[0.95rem]"
+            >
               {siteConfig.email}
             </a>
-            <button type="button" onClick={copyEmail} className="btn btn-ghost text-[0.95rem]">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="btn btn-ghost text-[0.95rem]"
+            >
               {copied ? (
                 <>
                   <Check className="h-4 w-4 text-[var(--brand)]" />
@@ -54,24 +66,39 @@ export function Contact() {
             </span>
           </div>
 
-          <ul className="mt-8 grid max-w-xl divide-y divide-line border-y border-line">
+          <ul className="divide-line border-line mt-8 grid max-w-xl divide-y border-y">
             {[
-              { label: "LinkedIn", note: "in/rainulhakim", href: siteConfig.linkedin, icon: <LinkedinIcon className="h-4 w-4" /> },
-              { label: "GitHub", note: "RainulHakim", href: siteConfig.github, icon: <GithubIcon className="h-4 w-4" /> },
-              { label: "Résumé", note: "PDF", href: siteConfig.resumeUrl, icon: null },
+              {
+                label: "LinkedIn",
+                note: "in/rainulhakim",
+                href: siteConfig.linkedin,
+                icon: <LinkedinIcon className="h-4 w-4" />,
+              },
+              {
+                label: "GitHub",
+                note: "RainulHakim",
+                href: siteConfig.github,
+                icon: <GithubIcon className="h-4 w-4" />,
+              },
+              {
+                label: "Résumé",
+                note: "PDF",
+                href: siteConfig.resumeUrl,
+                icon: null,
+              },
             ].map((l) => (
               <li key={l.label}>
                 <a
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nudge flex items-center justify-between gap-4 py-3 text-ink transition-colors hover:bg-[var(--bg-2)] sm:px-3"
+                  className="nudge text-ink flex items-center justify-between gap-4 py-3 transition-colors hover:bg-[var(--bg-2)] sm:px-3"
                 >
                   <span className="flex items-center gap-2.5 text-[0.95rem] font-medium">
                     {l.icon}
                     {l.label}
                   </span>
-                  <span className="flex items-center gap-2 text-sm text-muted-ink">
+                  <span className="text-muted-ink flex items-center gap-2 text-sm">
                     {l.note}
                     <ArrowOut className="h-3.5 w-3.5" />
                   </span>
@@ -81,7 +108,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <div className="relative min-h-[20rem] w-full overflow-hidden border-t border-line sm:min-h-full sm:w-[22rem] sm:border-l sm:border-t-0">
+        <div className="border-line relative min-h-[20rem] w-full overflow-hidden border-t sm:min-h-full sm:w-[22rem] sm:border-t-0 sm:border-l">
           <Image
             src={siteConfig.portrait}
             alt={`${siteConfig.name}, portrait`}

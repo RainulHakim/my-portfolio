@@ -13,7 +13,7 @@ import { useEffect, type RefObject } from "react";
 export function useDialog(
   ref: RefObject<HTMLDialogElement | null>,
   open: boolean,
-  onClose: () => void
+  onClose: () => void,
 ) {
   useEffect(() => {
     const el = ref.current;

@@ -45,7 +45,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${interTight.variable} min-h-screen bg-background text-foreground antialiased`}
+        className={`${inter.variable} ${interTight.variable} bg-background text-foreground min-h-screen antialiased`}
       >
         {children}
       </body>
